@@ -1,319 +1,252 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>For Doreena</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>To the Girl I Want ❤️</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,300;1,9..144,500&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg-1:#170411;
-    --bg-2:#3c0d28;
-    --bg-3:#6e1739;
-    --pink:#ff3f7f;
-    --pink-deep:#c81e5f;
-    --pink-light:#ffb7d1;
-    --pink-pale:#ffe3ee;
-    --gold:#e6ba69;
-    --ink:#fff5f9;
-    --glow:rgba(255,63,127,.45);
-  }
+:root{--bg:#fbeee9;--ink:#3a1424;--dim:#c9aab0;--rose:#b3264f;--gold:#b9812a;--seal:#8f1d3f;--card:#fff8f5;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a0d17;--ink:#f6e3e0;--dim:#5e4351;--rose:#ff7a9c;--gold:#e8b66a;--seal:#c42b57;--card:#26121f}}
+:root[data-theme="dark"]{--bg:#1a0d17;--ink:#f6e3e0;--dim:#5e4351;--rose:#ff7a9c;--gold:#e8b66a;--seal:#c42b57;--card:#26121f}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Fraunces",Georgia,"Times New Roman",serif;font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 
-  *{box-sizing:border-box;}
+#cover{min-height:100svh;display:grid;place-items:center;padding:24px;text-align:center;position:relative}
+.env{width:min(86vw,360px);aspect-ratio:1.45;position:relative;cursor:pointer;border:0;background:none;padding:0;perspective:900px}
+.env .body{position:absolute;inset:0;background:var(--card);border-radius:6px;box-shadow:0 18px 50px rgba(120,20,60,.28);overflow:hidden}
+.env .body::before,.env .body::after{content:"";position:absolute;bottom:0;width:51%;height:100%;background:linear-gradient(var(--card),var(--card));opacity:.9}
+.env .body::before{left:0;clip-path:polygon(0 0,100% 100%,0 100%);background:color-mix(in srgb,var(--rose) 14%,var(--card))}
+.env .body::after{right:0;clip-path:polygon(100% 0,100% 100%,0 100%);background:color-mix(in srgb,var(--rose) 22%,var(--card))}
+.flap{position:absolute;left:0;right:0;top:0;height:58%;background:color-mix(in srgb,var(--rose) 30%,var(--card));clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .9s cubic-bezier(.6,0,.2,1);border-radius:6px 6px 0 0}
+.seal{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e24b74,var(--seal) 60%,#5d0f27);display:grid;place-items:center;font-size:30px;color:#ffd9e2;box-shadow:0 4px 10px rgba(0,0,0,.35);transition:transform .5s,opacity .5s;z-index:2}
+.opened .flap{transform:rotateX(180deg)}
+.opened .seal{transform:scale(.2) rotate(40deg);opacity:0}
+.cover-t{font-family:"Caveat",cursive;font-size:clamp(30px,8vw,42px);color:var(--rose);margin:0 0 34px;line-height:1.1}
+.hint{margin-top:30px;font-style:italic;font-weight:300;font-size:1.05rem;color:var(--ink);opacity:.75}
 
-  html,body{
-    margin:0;
-    padding:0;
-    min-height:100%;
-    background:
-      radial-gradient(circle at 50% 15%, var(--bg-3), transparent 55%),
-      radial-gradient(circle at 15% 85%, rgba(232,182,90,.10), transparent 45%),
-      linear-gradient(180deg, var(--bg-2), var(--bg-1));
-    background-color:var(--bg-1);
-    font-family:'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
-    color:var(--ink);
-    overflow-x:hidden;
-  }
+#letter{display:none;max-width:34rem;margin:0 auto;padding:18vh 26px 10vh}
+#letter.on{display:block}
+#letter p{margin:0 0 1.5em;font-size:1.22rem;line-height:1.7;font-weight:400;color:var(--dim);transition:color .5s}
+#letter p.lit{color:var(--ink)}
+#letter p.big{font-size:clamp(1.7rem,6.4vw,2.3rem);line-height:1.2;font-style:italic;font-weight:300;margin:1.6em 0}
+#letter p.big.lit{color:var(--rose)}
+#letter p.gap{margin-top:3.2em}
+@media (prefers-reduced-motion:reduce){#letter p,.flap,.seal{transition:none}}
 
-  .stage{
-    position:relative;
-    min-height:100vh;
-    width:100%;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-  }
-
-  .hearts{
-    position:fixed;
-    inset:0;
-    overflow:hidden;
-    pointer-events:none;
-    z-index:0;
-  }
-
-  .heart-particle{
-    position:absolute;
-    bottom:-10vh;
-    color:var(--pink-light);
-    animation-name:rise;
-    animation-timing-function:ease-in;
-    animation-iteration-count:infinite;
-    will-change:transform, opacity;
-  }
-
-  @keyframes rise{
-    0%{ transform:translateY(0) rotate(0deg); opacity:0; }
-    12%{ opacity:var(--peak, .45); }
-    100%{ transform:translateY(-115vh) rotate(18deg); opacity:0; }
-  }
-
-  .screen{
-    position:absolute;
-    inset:0;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:center;
-    text-align:center;
-    padding:8vh 6vw;
-    opacity:0;
-    visibility:hidden;
-    transform:translateY(14px);
-    transition:opacity .55s ease, transform .55s ease;
-    pointer-events:none;
-    z-index:1;
-  }
-
-  .screen.active{
-    position:relative;
-    opacity:1;
-    visibility:visible;
-    transform:none;
-    pointer-events:auto;
-  }
-
-  .name{
-    font-family:'Mrs Saint Delafield', cursive;
-    font-size:clamp(3.4rem, 15vw, 5.8rem);
-    line-height:1;
-    color:var(--pink);
-    text-shadow:0 0 26px var(--glow), 0 0 70px rgba(255,63,127,.22);
-    margin:0 0 6px;
-  }
-
-  .lede{
-    font-family:'Playfair Display', Georgia, serif;
-    font-style:italic;
-    font-weight:500;
-    font-size:clamp(1.05rem, 4.2vw, 1.3rem);
-    color:var(--pink-pale);
-    max-width:30ch;
-    margin:0 auto 22px;
-    line-height:1.5;
-  }
-
-  .message{
-    font-weight:300;
-    font-size:clamp(1rem, 3.8vw, 1.12rem);
-    line-height:1.7;
-    color:var(--ink);
-    max-width:34ch;
-    margin:0 auto 30px;
-  }
-
-  .question{
-    font-family:'Playfair Display', Georgia, serif;
-    font-style:italic;
-    font-weight:600;
-    font-size:clamp(1.3rem, 5vw, 1.7rem);
-    color:var(--pink-light);
-    margin:0 0 30px;
-  }
-
-  .choices{
-    display:flex;
-    gap:16px;
-    flex-wrap:wrap;
-    justify-content:center;
-  }
-
-  button{
-    font-family:'Poppins', sans-serif;
-    font-size:1rem;
-    letter-spacing:.2px;
-    padding:14px 38px;
-    border-radius:999px;
-    cursor:pointer;
-    transition:transform .22s ease, box-shadow .22s ease, background .22s ease, color .22s ease;
-  }
-
-  .btn-yes{
-    border:none;
-    background:linear-gradient(135deg, var(--pink), var(--pink-deep));
-    color:#fff;
-    box-shadow:0 10px 28px var(--glow);
-    font-weight:500;
-  }
-  .btn-yes:hover{ transform:translateY(-2px) scale(1.03); box-shadow:0 14px 36px var(--glow); }
-
-  .btn-no{
-    background:transparent;
-    border:1.5px solid var(--pink-light);
-    color:var(--pink-light);
-    font-weight:400;
-  }
-  .btn-no:hover{ background:rgba(255,255,255,.08); color:#fff; }
-
-  button:focus-visible{
-    outline:2px solid var(--pink-pale);
-    outline-offset:3px;
-  }
-
-  .result-name{
-    font-family:'Mrs Saint Delafield', cursive;
-    font-size:clamp(2.8rem, 11vw, 4.2rem);
-    color:var(--pink);
-    text-shadow:0 0 26px var(--glow);
-    margin:0 0 18px;
-  }
-
-  .screenshot-note{
-    display:inline-flex;
-    align-items:center;
-    gap:9px;
-    margin-top:26px;
-    padding:10px 20px;
-    border:1px solid rgba(255,183,209,.35);
-    border-radius:999px;
-    font-size:.92rem;
-    color:var(--pink-pale);
-    font-weight:300;
-  }
-
-  .back-link{
-    margin-top:22px;
-    background:none;
-    border:none;
-    padding:6px 10px;
-    color:rgba(255,245,249,.55);
-    font-size:.85rem;
-    font-weight:300;
-    text-decoration:underline;
-    text-underline-offset:3px;
-  }
-  .back-link:hover{ color:rgba(255,245,249,.85); }
-
-  @media (prefers-reduced-motion: reduce){
-    .heart-particle{ animation:none !important; opacity:0 !important; }
-    .screen{ transition:opacity .3s ease; }
-  }
+#ask{max-width:34rem;margin:0 auto;padding:8vh 26px 16vh;text-align:center;display:none}
+#ask.on{display:block}
+#ask h2{font-size:clamp(2.4rem,11vw,3.8rem);line-height:1.05;font-weight:300;font-style:italic;margin:0 0 .7em;color:var(--rose)}
+.btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn{border-radius:999px;padding:15px 30px;font-size:1.15rem;cursor:pointer;border:2px solid var(--rose);background:transparent;transition:transform .15s,background .2s}
+.btn:active{transform:scale(.96)}
+.yes{background:var(--rose);color:#fff;border-color:var(--rose);font-weight:500}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .yes{color:#2a0b18}}
+.no{border-color:var(--dim)}
+.note{margin-top:20px;font-size:.95rem;font-style:italic;opacity:.7}
+#reply{display:none;max-width:30rem;margin:0 auto;padding:22vh 26px;text-align:center}
+#reply.on{display:block}
+#reply h2{font-size:clamp(2.2rem,10vw,3.4rem);font-weight:300;font-style:italic;line-height:1.1;color:var(--rose);margin:0 0 .6em}
+#reply p{font-size:1.2rem;line-height:1.6;margin:0 0 1.4em}
+#hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+.h{position:absolute;bottom:-40px;animation:up linear forwards}
+@keyframes up{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
 </style>
 </head>
 <body>
 
-<div class="hearts" id="hearts" aria-hidden="true"></div>
+<section id="cover">
+  <div>
+    <p class="cover-t">For you, pretty girl</p>
+    <button class="env" id="env" aria-label="Open the letter">
+      <div class="body"></div>
+      <div class="flap"></div>
+      <div class="seal">♥</div>
+    </button>
+    <p class="hint">Tap the seal. Read everything before you answer.</p>
+  </div>
+</section>
 
-<div class="stage">
+<main id="letter" aria-label="Letter"></main>
 
-  <section class="screen active" id="ask-screen">
-    <h1 class="name">Doreena</h1>
-    <p class="lede">I know we only met today, but I already know how I feel.</p>
-    <p class="message">I want you to be my girl. I promise to always love you, to treat you right, and to never let you down.</p>
-    <p class="question">So, will you be my girl?</p>
-    <div class="choices">
-      <button class="btn-yes" id="yes-btn">Yes</button>
-      <button class="btn-no" id="no-btn">No</button>
-    </div>
-  </section>
+<section id="ask">
+  <h2>Will you be my girlfriend?</h2>
+  <div class="btns">
+    <button class="btn yes" id="yes">Yes ♥</button>
+    <button class="btn no" id="no">Not right now</button>
+  </div>
+  <p class="note">Whatever your answer is, be honest. That’s all he wants.</p>
+</section>
 
-  <section class="screen" id="yes-screen">
-    <h2 class="result-name">She said yes</h2>
-    <p class="message">You just made me the happiest man alive, Doreena. I promise to make you happy too.</p>
-    <div class="screenshot-note">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7l1.5-3h5L16 7"/><circle cx="12" cy="13.5" r="3.2"/></svg>
-      <span>Take a screenshot of this and send it back to me</span>
-    </div>
-    <button class="back-link" data-target="ask-screen">Not what you meant? Choose again</button>
-  </section>
+<section id="reply" aria-live="polite"></section>
+<div id="hearts" aria-hidden="true"></div><script>
+var PHONE = "2349024642770";
 
-  <section class="screen" id="no-screen">
-    <h2 class="result-name">Okay</h2>
-    <p class="message">Thank you for telling me the truth, Doreena. I still think you're amazing.</p>
-    <div class="screenshot-note">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7l1.5-3h5L16 7"/><circle cx="12" cy="13.5" r="3.2"/></svg>
-      <span>Take a screenshot of this and send it back to me anyway</span>
-    </div>
-    <button class="back-link" data-target="ask-screen">Changed your mind? Choose again</button>
-  </section>
+var L = [
+"Hey, pretty girl.",
+"First of all, I hope you’re smiling right now, because that’s exactly what I want this little page to do. I don’t know what expression you have on your face while reading this, but I hope it’s a cute one. And if you’re already wondering why I made this for you, well, you’ll find out soon enough. Just promise me you’ll read everything before you decide what to say, okay?",
+"I’ve been wanting to tell you something, and honestly, I think it’s about time I stopped keeping it to myself.",
+"~I like you. And I mean that in a way that goes beyond just thinking you’re pretty.",
+"There’s something about you that makes me want to get closer to you. Something that makes me curious about the person you are, the things you love, the things that make you laugh, and all the little details that somebody might overlook but that I’d genuinely love to know.",
+"I don’t know if you’ve noticed it, but I’ve found myself thinking about the possibility of us being something more than we are right now. I’ve wondered what it would be like to have you as my girl, to be somebody you can talk to about your day, somebody who gets to make you smile when you least expect it, and somebody who has a special place in your heart.",
+"And the more I think about it, the more I realize that I don’t want to leave these feelings unspoken.",
+"So, here I am, trying to find the right words to tell you something that might be easier to say if I were standing in front of you.",
+"~You caught my attention, pretty girl. And now I want the chance to catch your heart, too.",
+"I want to know you beyond the conversations we already have. I want to learn the little things about you that make you different from everyone else. I want to know what makes you genuinely happy, what you could talk about for hours, what your dreams look like, and what kind of things you hope to experience someday.",
+"I want to know the side of you that not everybody gets to see.",
+"I want to hear about your good days, and I want you to feel comfortable telling me about the bad ones, too. I want us to have conversations that make us laugh until we can barely keep up with each other, and I want those random little moments that might not mean much to anybody else to become memories we smile about.",
+"~I want to be somebody you can be yourself around.",
+"You don’t have to pretend to be perfect with me. You don’t have to have the right words all the time, and you don’t have to hide your feelings just to make everything seem okay. I want to get to know the real you, not some version of yourself you think you need to be to impress me.",
+"Because honestly, I don’t want to like you only when everything about you is easy to understand. I want the opportunity to learn about you as a person, including the parts of yourself you might take a little longer to share.",
+"I’m not going to pretend I already know everything about you. We still have things to discover about each other, and that’s one of the reasons I’d love to give this a chance.",
+"Imagine all the conversations we haven’t had yet, all the jokes we haven’t laughed at, all the little things we haven’t learned about each other.",
+"Imagine us looking back someday and laughing about how this all started with a little website and a boy who was trying to find the courage to tell a girl how he felt.",
+"That boy is me, by the way.",
+"And that girl?",
+"~Well, she’s you.",
+"^There’s something I want you to understand about my intentions.",
+"I’m not here because I want to play with your feelings or make promises just to get your attention. I’m here because I genuinely like you, and I’d love the opportunity to build something meaningful with you.",
+"I know that saying the right things is easy. Anybody can write a beautiful paragraph, make somebody blush, and say all the things they think another person wants to hear.",
+"But I don’t want this to be just a collection of sweet words that you read today and forget tomorrow.",
+"~I want this to be the beginning of something we both genuinely want.",
+"I want to make an effort to understand you. I want to communicate with you honestly. I want to learn what makes you feel appreciated and find little ways to remind you that you matter to me.",
+"I want us to be able to laugh together, talk about things that matter to us, and feel comfortable being honest with each other.",
+"And when we don’t understand each other, I want us to talk about it instead of letting small misunderstandings become bigger than they need to be.",
+"I’m not promising that I’ll always know exactly what to do or say. I’m human, and I’m sure there will be things I’ll need to learn along the way.",
+"But if you give me a chance, I’d genuinely like to learn with you.",
+"I want to show you that my interest in you isn’t just about the excitement of having a crush. It’s about wanting to know you better, treating you with respect, and seeing whether we can create something that makes both of us happy.",
+"You deserve honesty, effort, and somebody who respects your feelings.",
+"And those are the things I’d want us to have if we decide to take this step together.",
+"^Now, can we talk about how pretty you are for a second?",
+"Because, girl, seriously. How am I supposed to act normal when I’m trying to tell you that I like you?",
+"You have me sitting here putting my thoughts into words, trying to make sure I don’t sound too serious, too shy, or like I’ve completely forgotten how to talk to a girl.",
+"And the funny part is that I could probably have just told you how I feel, but here I am making a whole website about it.",
+"I guess that tells you something about how much I wanted to make this moment special.",
+"I wanted you to have something that was made specifically for you. Something you could open and immediately realize that somebody took time out of his day to put a smile on your face.",
+"And yes, I hope you’re blushing a little.",
+"Actually, let me rephrase that.",
+"I hope you’re smiling so hard that you’re considering reading this entire thing again just to make sure you didn’t miss anything.",
+"Because if you’re doing that, then I’m counting it as a little victory.",
+"But jokes aside, I genuinely hope you understand how special this is to me. I wouldn’t be here writing all these words if I didn’t have something real I wanted to tell you.",
+"~I like you, and I’m not ashamed to admit it.",
+"I like the thought of getting closer to you. I like the idea of having you as someone special in my life. And I like the possibility that one day, instead of wondering what we could be, we’ll be able to look at each other and smile because we decided to give this a chance.",
+"^So, what happens if you say yes?",
+"Well, first of all, I might need a moment to process the fact that the girl I like actually agreed to be my girlfriend.",
+"Don’t laugh at me. I’m being serious.",
+"But after that, I’d want us to start building something together.",
+"I’d want us to learn about each other, understand each other’s needs, and discover the little things that make our relationship unique.",
+"I’d want to be the guy who sends you a random message just to remind you that you’re on his mind.",
+"I’d want to hear about the things you’re excited about and celebrate your little wins with you.",
+"I’d want to make you laugh when you’re having a rough day, listen when you need somebody to talk to, and remind you that you don’t have to pretend to be okay around me when you’re not.",
+"I’d want us to have our own little jokes, our own favourite memories, and those conversations that start with one random topic and somehow end up covering everything.",
+"I’d want to learn how you like to be loved instead of assuming I already know.",
+"And I’d want you to feel comfortable telling me what you need, because I want this to be something we build together, not something where only one person’s feelings matter.",
+"Most importantly, I’d want you to know that being my girlfriend wouldn’t mean you have to give up being yourself.",
+"You’d still have your own dreams, your own interests, your own friends, and your own life. I’d want to be somebody who supports you as you grow, just as I’d hope we’d encourage each other to become better versions of ourselves.",
+"~I want a relationship where we choose each other freely, where we can talk honestly, where we laugh a lot, and where we both feel appreciated.",
+"And if that sounds like something you’d like, then I’d really love to see where this could take us.",
+"^But there’s still one thing I haven’t asked you yet.",
+"I’ve told you why I like you.",
+"I’ve told you what I’d love to discover about you.",
+"I’ve told you the kind of connection I’d hope we could build.",
+"And I’ve probably made you read more paragraphs than you expected when you opened this website.",
+"But there’s one question that all these words have been leading up to.",
+"A question I’ve wanted to ask you since I decided that I didn’t want to keep my feelings to myself anymore.",
+"So, pretty girl, take a breath.",
+"Maybe smile a little.",
+"And read this next part carefully.",
+"Because I’m asking you from the heart.",
+"I’m not asking because I expect you to say yes, and I’m not asking because I want you to feel pressured into giving me an answer I want to hear.",
+"I’m asking because I like you enough to be honest about my feelings, and I’d love the chance to find out whether you feel the same way about me.",
+"~I want you to be my girl.",
+"I want the chance to call you my girlfriend, to get closer to you, and to see what we can become together.",
+"I want to make memories with you, learn about you, make you laugh, and give you reasons to feel happy about choosing me, too.",
+"I want to give us a chance.",
+"So, here it is.",
+"The question behind this entire website.",
+"The reason I wrote all these words.",
+"The thing I’ve been wanting to tell you.",
+"~Will you be my girlfriend?",
+"I hope you know that whatever your answer is, I appreciate you enough to want you to be honest with me.",
+"You don’t have to say yes just because I’ve written you a long letter. Your feelings matter, too, and I want whatever happens between us to be something we both genuinely want.",
+"But if you do say yes?",
+"Then I’d be one very happy boy.",
+"And I’d be looking forward to the beginning of something beautiful with you.",
+"Thank you for taking the time to read my little letter, pretty girl.",
+"Thank you for being the person who inspired me to make this.",
+"And thank you for giving me a chance to tell you something I’ve wanted you to know.",
+"No matter what happens next, I’m glad I was brave enough to tell you how I feel.",
+"But between you and me, I really, really hope I get to call you mine.",
+"^With love,",
+"~The boy who wants a chance with you."
+];
 
-</div>
+var $=function(s){return document.querySelector(s)};
+var letter=$("#letter"), ps=[];
+L.forEach(function(t){
+  var p=document.createElement("p");
+  if(t[0]==="^"){p.className="gap";t=t.slice(1)}
+  if(t[0]==="~"){p.className+=" big";t=t.slice(1)}
+  p.textContent=t;letter.appendChild(p);ps.push(p);
+});
 
-<script>
-  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var heartsBox = document.getElementById('hearts');
-
-  function makeHeart(fast){
-    var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    var size = fast ? (14 + Math.random()*14) : (10 + Math.random()*20);
-    s.setAttribute('viewBox', '0 0 24 24');
-    s.setAttribute('width', size);
-    s.setAttribute('height', size);
-    s.classList.add('heart-particle');
-    s.innerHTML = '<path fill="currentColor" d="M12 21s-7.5-4.7-10.2-9.1C.2 9.1 1.4 5.6 4.6 4.6c2-.6 4 .2 5.4 2 1.4-1.8 3.4-2.6 5.4-2 3.2 1 4.4 4.5 2.8 7.3C19.5 16.3 12 21 12 21z"/>';
-
-    var left = Math.random()*94 + 2;
-    var duration = fast ? (2.4 + Math.random()*1.6) : (9 + Math.random()*8);
-    var delay = fast ? (Math.random()*0.4) : (Math.random()*12);
-    var peak = fast ? (0.55 + Math.random()*0.35) : (0.18 + Math.random()*0.32);
-
-    s.style.left = left + '%';
-    s.style.animationDuration = duration + 's';
-    s.style.animationDelay = delay + 's';
-    s.style.setProperty('--peak', peak);
-
-    heartsBox.appendChild(s);
-
-    if(fast){
-      setTimeout(function(){ if(s.parentNode) s.parentNode.removeChild(s); }, (duration+delay)*1000 + 200);
-    }
-    return s;
-  }
-
-  function seedAmbient(){
-    if(reduceMotion) return;
-    for(var i=0;i<14;i++){ makeHeart(false); }
-  }
-
-  function burst(count){
-    if(reduceMotion) return;
-    for(var i=0;i<count;i++){ makeHeart(true); }
-  }
-
-  function showScreen(id){
-    document.querySelectorAll('.screen').forEach(function(el){ el.classList.remove('active'); });
-    document.getElementById(id).classList.add('active');
-  }
-
-  document.getElementById('yes-btn').addEventListener('click', function(){
-    showScreen('yes-screen');
-    burst(26);
+function light(){
+  var mid=innerHeight*.58;
+  ps.forEach(function(p){
+    var r=p.getBoundingClientRect();
+    p.classList.toggle("lit",r.top<mid&&r.bottom>innerHeight*.12);
   });
+}
+addEventListener("scroll",light,{passive:true});addEventListener("resize",light);
 
-  document.getElementById('no-btn').addEventListener('click', function(){
-    showScreen('no-screen');
-  });
+$("#env").addEventListener("click",function(){
+  $("#cover").classList.add("opened");
+  $("#env").classList.add("opened");
+  setTimeout(function(){
+    letter.classList.add("on");$("#ask").classList.add("on");
+    letter.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
+    light();
+  },1000);
+});
 
-  document.querySelectorAll('.back-link').forEach(function(btn){
-    btn.addEventListener('click', function(){
-      showScreen(btn.getAttribute('data-target'));
-    });
-  });
+function hearts(){
+  var box=$("#hearts"),sym=["♥","❤","💕","💗"];
+  for(var i=0;i<46;i++){
+    var h=document.createElement("span");h.className="h";
+    h.textContent=sym[i%4];
+    h.style.left=Math.random()*100+"%";
+    h.style.fontSize=(16+Math.random()*30)+"px";
+    h.style.color=Math.random()>.5?"var(--rose)":"var(--gold)";
+    h.style.animationDuration=(3+Math.random()*3.5)+"s";
+    h.style.animationDelay=(Math.random()*1.2)+"s";
+    box.appendChild(h);
+  }
+  setTimeout(function(){box.innerHTML=""},9000);
+}
 
-  seedAmbient();
+function show(html,msg){
+  letter.classList.remove("on");$("#ask").classList.remove("on");$("#cover").style.display="none";
+  var r=$("#reply");r.innerHTML=html;
+  if(PHONE){
+    var a=document.createElement("a");a.className="btn yes";a.style.display="inline-block";a.style.textDecoration="none";
+    a.textContent="Send my answer";
+    a.href="https://wa.me/"+PHONE+"?text="+encodeURIComponent(msg);
+    r.appendChild(a);
+  }
+  r.classList.add("on");scrollTo(0,0);
+}
+$("#yes").addEventListener("click",function(){
+  show("<h2>You just made his whole day.</h2><p>Thank you for saying yes. Now go and tell him, he’s probably refreshing his phone.</p>","Yes. I’ll be your girlfriend ♥");
+  hearts();
+});
+$("#no").addEventListener("click",function(){
+  show("<h2>Thank you for being honest.</h2><p>That took courage too, and he asked for exactly that. He’s glad he told you how he felt.</p>","Thank you for the letter. I’m not ready for this right now, but I appreciate you being honest with me.");
+});
 </script>
-
 </body>
 </html>
